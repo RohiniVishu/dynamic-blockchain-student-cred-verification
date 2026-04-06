@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CertiSure Verify Frontend
 
-## Getting Started
+Production-ready frontend for a blockchain-based academic certificate system.
 
-First, run the development server:
+## Stack
+
+- Next.js (App Router, TypeScript)
+- Tailwind CSS
+- ethers.js (MetaMask + contract interactions)
+- Axios (backend communication)
+
+## Features
+
+- Public certificate verification page with no wallet required
+- Certificate detail page with status and PDF preview/download
+- Admin dashboard for:
+	- MetaMask connection
+	- Network checks (Polygon)
+	- Certificate issuing flow with step-by-step progress states
+	- Certificate list with search/filter
+	- Revocation with confirmation modal
+- User-friendly success/error/loading states and toasts
+
+## Environment Variables
+
+Create a `.env.local` file from `.env.example`:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+NEXT_PUBLIC_API_BASE_URL=http://localhost:5000/api
+NEXT_PUBLIC_CONTRACT_ADDRESS=0xYourContractAddress
+NEXT_PUBLIC_POLYGON_CHAIN_ID=80002
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`NEXT_PUBLIC_POLYGON_CHAIN_ID` options:
+- `80002` for Polygon Amoy testnet
+- `137` for Polygon mainnet
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Install & Run
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
+Open `http://localhost:3000`.
 
-To learn more about Next.js, take a look at the following resources:
+## Build for Production
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run build
+npm run start
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## API Endpoints Expected
 
-## Deploy on Vercel
+The frontend expects these backend routes:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `POST /certificates/issue`
+- `GET /certificates`
+- `GET /certificates/:id`
+- `GET /certificates/verify/:id`
+- `POST /certificates/:id/revoke`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Smart Contract Functions Used
+
+- `issueCertificate(string certificateId, string registrationNumber, string documentReference)`
+- `revokeCertificate(string certificateId)`
+- `getCertificate(string certificateId)`
+
+## Route Map
+
+- `/` Landing page
+- `/verify` Public verifier flow
+- `/certificate/[certificateId]` Certificate viewer
+- `/admin` University admin dashboard
